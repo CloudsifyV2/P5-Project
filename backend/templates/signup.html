@@ -1,0 +1,18 @@
+{% extends "auth.html" %}
+
+{% block title %}Sign up · Minecraft Wiki{% endblock %}
+
+{% block card %}
+<div class="auth-head" style="--i:1">
+  <h1 class="auth-title">Join the wiki</h1>
+  <p class="auth-sub">Create a free account to edit pages and share what you know.</p>
+</div>
+
+{% include "partials/signup_form.html" %}
+
+<p class="auth-switch" style="--i:3">
+  Already have an account?
+  <a href="/login{{ qs }}" hx-get="/login{{ qs }}" hx-target="#auth-card" hx-select="#auth-card"
+     hx-swap="outerHTML transition:true" hx-push-url="true">Log in</a>
+</p>
+{% endblock %}

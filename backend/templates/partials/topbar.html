@@ -19,7 +19,23 @@
   </form>
 
   <div class="topbar__account">
-    <a class="topbar__create" href="#">Create account</a>
-    <a class="btn-login" href="#">Log in</a>
+    {% if let Some(u) = user %}
+    <details class="user-menu">
+      <summary class="user-chip" aria-label="Account menu for {{ u.username }}">
+        <span class="user-chip__avatar" aria-hidden="true">{{ u.initial() }}</span>
+        <span class="user-chip__name">{{ u.username }}</span>
+        <svg class="user-chip__caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg>
+      </summary>
+      <div class="user-menu__panel">
+        <p class="user-menu__who">Signed in as <strong>{{ u.username }}</strong></p>
+        <form method="post" action="/logout">
+          <button class="user-menu__item" type="submit">Log out</button>
+        </form>
+      </div>
+    </details>
+    {% else %}
+    <a class="topbar__create" href="/signup">Create account</a>
+    <a class="btn-login" href="/login">Log in</a>
+    {% endif %}
   </div>
 </header>

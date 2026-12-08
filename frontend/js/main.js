@@ -20,6 +20,7 @@ document.addEventListener('keydown', (e) => {
   }
   if (e.key === 'Escape') {
     clearResults();
+    if (userMenu) userMenu.open = false;
     if (el === searchInput) searchInput.blur();
     closeMenu();
   }
@@ -28,9 +29,11 @@ document.addEventListener('keydown', (e) => {
 // htmx sends Enter to /search itself, so stop the browser leaving the page.
 searchForm.addEventListener('submit', (e) => e.preventDefault());
 
-// Close the results when clicking anywhere outside the search box.
+// Clicking anywhere else closes the search results and the account menu.
+const userMenu = document.querySelector('.user-menu');
 document.addEventListener('click', (e) => {
   if (!searchForm.contains(e.target)) clearResults();
+  if (userMenu && !userMenu.contains(e.target)) userMenu.open = false;
 });
 
 // Mobile menu: the sidebar slides in on narrow screens.

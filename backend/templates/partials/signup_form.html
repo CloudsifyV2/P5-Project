@@ -1,0 +1,60 @@
+{#- Swapped in place by htmx when something needs fixing. -#}
+<form class="auth-form{% if form.invalid() %} is-invalid{% endif %}" method="post" action="/signup"
+      hx-post="/signup" hx-target="this" hx-swap="outerHTML"
+      hx-disabled-elt="find button[type='submit']" hx-disinherit="*" novalidate style="--i:2">
+  <input type="hidden" name="next" value="{{ next }}">
+
+  {% if let Some(error) = form.error %}
+  <div class="form-alert" role="alert">
+    <svg class="form-alert__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 5.5v5.5M10 13.6v.4"/></svg>
+    <span>{{ error }}</span>
+  </div>
+  {% endif %}
+
+  <div class="field{% if form.errors.username.is_some() %} field--error{% endif %}">
+    <input class="field__input" id="signup-username" name="username" type="text"
+           value="{{ form.username }}" placeholder=" " autocomplete="username"
+           autocapitalize="off" spellcheck="false" required minlength="3" maxlength="20"
+           aria-describedby="username-hint"
+           hx-get="/signup/username" hx-trigger="input changed delay:350ms"
+           hx-target="#username-hint" hx-sync="this:replace">
+    <label class="field__label" for="signup-username">Username</label>
+    <span class="field__bar" aria-hidden="true"></span>
+    <p class="field__msg" id="username-hint" aria-live="polite">
+      {%- if let Some(e) = form.errors.username -%}<span class="hint hint--error">{{ e }}</span>{%- endif -%}
+    </p>
+  </div>
+
+  <div class="field{% if form.errors.email.is_some() %} field--error{% endif %}">
+    <input class="field__input" id="signup-email" name="email" type="email"
+           value="{{ form.email }}" placeholder=" " autocomplete="email"
+           spellcheck="false" required aria-describedby="email-msg">
+    <label class="field__label" for="signup-email">Email</label>
+    <span class="field__bar" aria-hidden="true"></span>
+    <p class="field__msg" id="email-msg">
+      {%- if let Some(e) = form.errors.email -%}<span class="hint hint--error">{{ e }}</span>{%- endif -%}
+    </p>
+  </div>
+
+  <div class="field field--password{% if form.errors.password.is_some() %} field--error{% endif %}">
+    <input class="field__input" id="signup-password" name="password" type="password"
+           placeholder=" " autocomplete="new-password" required minlength="8"
+           aria-describedby="password-msg" data-strength>
+    <label class="field__label" for="signup-password">Password</label>
+    <span class="field__bar" aria-hidden="true"></span>
+    {% include "partials/password_toggle.html" %}
+    <div class="strength" data-score="0" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <p class="field__msg" id="password-msg" aria-live="polite">
+      {%- if let Some(e) = form.errors.password -%}<span class="hint hint--error">{{ e }}</span>
+      {%- else -%}<span class="hint hint--muted" data-strength-label>At least 8 characters.</span>{%- endif -%}
+    </p>
+  </div>
+
+  <button class="auth-submit" type="submit">
+    <span class="auth-submit__label">Create account</span>
+    <span class="auth-submit__arrow" aria-hidden="true">→</span>
+    <span class="auth-submit__spinner" aria-hidden="true"></span>
+  </button>
+</form>

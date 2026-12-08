@@ -1,0 +1,63 @@
+{% extends "shell.html" %}
+{#- Layout for /login and /signup: picture on the left, form card on the right. -#}
+
+{% block head %}<link rel="stylesheet" href="/css/auth.css">{% endblock %}
+{% block scripts %}<script src="/js/auth.js" defer></script>{% endblock %}
+
+{% block body %}
+<div class="auth">
+  <aside class="auth-visual">
+    <img class="auth-visual__img" src="/assets/hero.jpg" alt="">
+    <div class="auth-visual__shade" aria-hidden="true"></div>
+
+    {#- Pixel blocks drifting up the picture -#}
+    <div class="auth-visual__blocks" aria-hidden="true">
+      <span style="--x:8%;  --size:18px; --dur:16s; --delay:-2s;  --c:#7a9454"></span>
+      <span style="--x:22%; --size:26px; --dur:21s; --delay:-9s;  --c:#ac8c4f"></span>
+      <span style="--x:37%; --size:14px; --dur:14s; --delay:-5s;  --c:#a3d66b"></span>
+      <span style="--x:51%; --size:22px; --dur:19s; --delay:-13s; --c:#6e946a"></span>
+      <span style="--x:64%; --size:16px; --dur:15s; --delay:-1s;  --c:#ad7b50"></span>
+      <span style="--x:77%; --size:28px; --dur:23s; --delay:-16s; --c:#718a75"></span>
+      <span style="--x:88%; --size:12px; --dur:13s; --delay:-7s;  --c:#c2e68d"></span>
+    </div>
+
+    <a class="auth-visual__logo" href="/">
+      <span class="logo__name">MINECRAFT</span>
+      <span class="logo__sub">WIKI</span>
+    </a>
+
+    <div class="auth-visual__copy">
+      <span class="hero__label">JAVA &amp; BEDROCK</span>
+      <p class="auth-visual__title">Built by players. <br>For every player.</p>
+      <p class="auth-visual__text">Join the community documenting every block, mob and biome.</p>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <a class="auth-back" href="/"><span aria-hidden="true">←</span> Back to the wiki</a>
+
+    <a class="auth-mobile-logo" href="/">
+      <span class="logo__name">MINECRAFT</span>
+      <span class="logo__sub">WIKI</span>
+    </a>
+
+    <div class="auth-card" id="auth-card">
+      <nav class="auth-tabs" aria-label="Account" style="--i:0">
+        <a class="auth-tab{% if mode == "login" %} is-active{% endif %}" href="/login{{ qs }}"
+           {% if mode == "login" %}aria-current="page"{% endif %}
+           hx-get="/login{{ qs }}" hx-target="#auth-card" hx-select="#auth-card"
+           hx-swap="outerHTML transition:true" hx-push-url="true">Log in</a>
+        <a class="auth-tab{% if mode == "signup" %} is-active{% endif %}" href="/signup{{ qs }}"
+           {% if mode == "signup" %}aria-current="page"{% endif %}
+           hx-get="/signup{{ qs }}" hx-target="#auth-card" hx-select="#auth-card"
+           hx-swap="outerHTML transition:true" hx-push-url="true">Sign up</a>
+        <span class="auth-tabs__indicator" data-mode="{{ mode }}" aria-hidden="true"></span>
+      </nav>
+
+      {% block card %}{% endblock %}
+    </div>
+
+    <p class="auth-legal">An independent, community-run wiki. Not an official Minecraft product.</p>
+  </main>
+</div>
+{% endblock %}

@@ -6,10 +6,13 @@ use axum::{
 };
 use serde::Deserialize;
 
-use crate::content::{self, Category, Guide, NavSection, QuickLink, SearchEntry, Spotlight};
+use crate::{
+    auth::{CurrentUser, MaybeUser},
+    content::{self, Category, Guide, NavSection, QuickLink, SearchEntry, Spotlight},
+};
 
 /// Renders any Askama template into an HTML response.
-fn render<T: Template>(template: T) -> Response {
+pub fn render<T: Template>(template: T) -> Response {
     match template.render() {
         Ok(html) => Html(html).into_response(),
         Err(err) => {
@@ -24,6 +27,8 @@ fn render<T: Template>(template: T) -> Response {
 #[derive(Template)]
 #[template(path = "home.html")]
 struct HomeTemplate {
+    /// Logged-in user, shown in the top bar.
+    user: Option<CurrentUser>,
     /// Sidebar link to highlight.
     active: &'static str,
     nav: &'static [NavSection],
@@ -33,8 +38,9 @@ struct HomeTemplate {
     quick_links: &'static [QuickLink],
 }
 
-pub async fn home() -> Response {
+pub async fn home(MaybeUser(user): MaybeUser) -> Response {
     render(HomeTemplate {
+        user,
         active: "Overview",
         nav: content::NAV,
         categories: content::CATEGORIES,

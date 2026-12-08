@@ -339,6 +339,82 @@ main { flex: 1; }
 }
 .btn-login:hover { background: #e1e8d5; }
 
+/* Signed-in user: avatar that opens a small menu */
+.user-menu { position: relative; }
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #35572a;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color .15s;
+}
+.user-chip::-webkit-details-marker { display: none; }
+.user-chip:hover,
+.user-menu[open] .user-chip { background: #edf1e5; }
+.user-chip__avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2a442f;
+  color: #daf6bb;
+  font-size: 14px;
+  font-weight: 700;
+}
+.user-chip__caret {
+  width: 10px;
+  height: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s;
+}
+.user-menu[open] .user-chip__caret { transform: rotate(180deg); }
+.user-menu__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 200px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(17, 31, 24, .14);
+  transform-origin: top right;
+  animation: menu-in .16s ease-out;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.97); }
+}
+.user-menu__who {
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid #eef1e8;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.user-menu__who strong { color: var(--title); }
+.user-menu__item {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--title);
+}
+.user-menu__item:hover { background: #f0f2e9; }
+
 /* ==========================================================
    Hero
    ========================================================== */
@@ -747,6 +823,7 @@ main { flex: 1; }
   .search { margin-left: 0; flex: 1 1 auto; }
   .topbar__account { padding-left: 16px; }
   .topbar__create { display: none; }
+  .user-chip__name { display: none; }
 
   .guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__top { grid-template-columns: 1fr; gap: 20px; }

@@ -1,0 +1,43 @@
+{#- Swapped in place by htmx when the details are wrong. -#}
+<form class="auth-form{% if form.error.is_some() %} is-invalid{% endif %}" method="post" action="/login"
+      hx-post="/login" hx-target="this" hx-swap="outerHTML"
+      hx-disabled-elt="find button[type='submit']" hx-disinherit="*" novalidate style="--i:2">
+  <input type="hidden" name="next" value="{{ next }}">
+
+  {% if let Some(error) = form.error %}
+  <div class="form-alert" role="alert">
+    <svg class="form-alert__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 5.5v5.5M10 13.6v.4"/></svg>
+    <span>{{ error }}</span>
+  </div>
+  {% endif %}
+
+  <div class="field">
+    <input class="field__input" id="login-identifier" name="identifier" type="text"
+           value="{{ form.identifier }}" placeholder=" " autocomplete="username"
+           autocapitalize="off" spellcheck="false" required>
+    <label class="field__label" for="login-identifier">Email or username</label>
+    <span class="field__bar" aria-hidden="true"></span>
+  </div>
+
+  <div class="field field--password">
+    <input class="field__input" id="login-password" name="password" type="password"
+           placeholder=" " autocomplete="current-password" required>
+    <label class="field__label" for="login-password">Password</label>
+    <span class="field__bar" aria-hidden="true"></span>
+    {% include "partials/password_toggle.html" %}
+  </div>
+
+  <div class="auth-row">
+    <label class="check">
+      <input type="checkbox" name="remember" value="1"{% if form.remember %} checked{% endif %}>
+      <span class="check__box" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1.5 5.2 4.6 8.2 10.5 1.8"/></svg></span>
+      Keep me logged in
+    </label>
+  </div>
+
+  <button class="auth-submit" type="submit">
+    <span class="auth-submit__label">Log in</span>
+    <span class="auth-submit__arrow" aria-hidden="true">→</span>
+    <span class="auth-submit__spinner" aria-hidden="true"></span>
+  </button>
+</form>
