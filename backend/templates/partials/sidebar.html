@@ -1,0 +1,29 @@
+<aside class="sidebar" id="sidebar">
+  <a class="logo" href="/">
+    <span class="logo__name">MINECRAFT</span>
+    <span class="logo__sub">WIKI</span>
+  </a>
+  <hr class="sidebar__divider">
+  <p class="sidebar__tagline">YOUR WORLD, DOCUMENTED.</p>
+
+  <nav class="side-nav" aria-label="Wiki navigation">
+    {% for section in nav %}
+      {% if section.divider %}<hr class="sidebar__divider sidebar__divider--section">{% endif %}
+      {% if let Some(label) = section.label %}<p class="side-nav__label">{{ label }}</p>{% endif %}
+      <ul class="side-nav__list{% if loop.first %} side-nav__list--top{% endif %}">
+        {% for link in section.links %}
+          {% if link.label == active %}
+            <li><a class="side-nav__link is-active" href="{{ link.href }}" aria-current="page">{{ link.label }}</a></li>
+          {% else %}
+            <li><a class="side-nav__link{% if link.strong %} side-nav__link--strong{% endif %}" href="{{ link.href }}">{{ link.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </nav>
+
+  <div class="community-note">
+    <p class="community-note__title">Built by players. <br>For every player.</p>
+    <p class="community-note__text">Share what you know. <br>Help the wiki grow.</p>
+  </div>
+</aside>

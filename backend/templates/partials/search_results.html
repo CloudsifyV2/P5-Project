@@ -1,0 +1,17 @@
+{% if results.is_empty() %}
+<p class="search-results__empty">No pages match “{{ query }}”.</p>
+{% else %}
+<ul class="search-results__list">
+  {% for r in results %}
+  <li>
+    <a class="search-result" href="{{ r.href }}">
+      <span class="search-result__top">
+        <span class="search-result__title">{{ r.title }}</span>
+        <span class="search-result__kind">{{ r.kind }}</span>
+      </span>
+      <span class="search-result__summary">{{ r.summary }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

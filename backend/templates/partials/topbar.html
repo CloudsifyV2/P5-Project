@@ -1,0 +1,25 @@
+<header class="topbar">
+  <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <button class="lang" type="button">English <span class="lang__caret" aria-hidden="true">⌄</span></button>
+
+  <form class="search" role="search" action="/search">
+    <img class="search__icon" src="/assets/search.svg" width="20" height="20" alt="">
+    <label class="visually-hidden" for="search-input">Search the wiki</label>
+    <input class="search__input" id="search-input" name="q" type="search" autocomplete="off"
+           placeholder="Search blocks, items, mobs, and more…"
+           hx-get="/search"
+           hx-trigger="input changed delay:200ms, keyup[key=='Enter']"
+           hx-target="#search-results"
+           hx-sync="this:replace">
+    <kbd class="search__kbd" title="Press / to search">/</kbd>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+  </form>
+
+  <div class="topbar__account">
+    <a class="topbar__create" href="#">Create account</a>
+    <a class="btn-login" href="#">Log in</a>
+  </div>
+</header>

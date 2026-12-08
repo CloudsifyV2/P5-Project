@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Minecraft Wiki — Home{% endblock %}
+
+{% block content %}
+<!-- Welcome hero -->
+<section class="hero">
+  <img class="hero__bg" src="/assets/hero.jpg" alt="">
+  <div class="hero__content">
+    <span class="hero__label">JAVA &amp; BEDROCK</span>
+    <h1 class="hero__title">Every block. <br>Endless possibilities.</h1>
+    <p class="hero__text">Your guide to the world of Minecraft. Discover, build, <br>and explore with knowledge from the community.</p>
+    <div class="hero__actions">
+      <a class="btn-primary" href="#">Start exploring&nbsp;&nbsp;→</a>
+      <a class="hero__link" href="#">New to Minecraft? Start here</a>
+    </div>
+  </div>
+</section>
+
+<!-- Explore the wiki -->
+<section class="section section--explore">
+  <div class="section__head">
+    <div>
+      <h2 class="section__title">Explore the wiki</h2>
+      <p class="section__sub">Find your next discovery.</p>
+    </div>
+    <a class="section__more" href="#">All categories&nbsp;&nbsp;↗</a>
+  </div>
+
+  <ul class="categories">
+    {% for c in categories %}
+    <li>
+      <a class="category" href="{{ c.href }}" style="--accent:{{ c.accent }}">
+        <span class="category__name">{{ c.name }}</span>
+        <span class="category__arrow" aria-hidden="true">↗</span>
+        <span class="category__desc">{{ c.summary }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<!-- Survival guides -->
+<section class="section section--guides">
+  <div class="section__head">
+    <div>
+      <h2 class="section__title">A little knowledge. A big adventure.</h2>
+      <p class="section__sub">From your first night to your next great expedition.</p>
+    </div>
+    <a class="section__more" href="#">Browse all guides&nbsp;&nbsp;↗</a>
+  </div>
+
+  <div class="guides">
+    {% for g in guides %}
+    <a class="guide" href="{{ g.href }}">
+      <img class="guide__img" src="{{ g.image }}" alt="{{ g.image_alt }}">
+      <div class="guide__body">
+        <p class="eyebrow">{{ g.eyebrow }}</p>
+        <h3 class="guide__title">{{ g.title }} <span class="guide__arrow" aria-hidden="true">↗</span></h3>
+        <p class="guide__text">{% for line in g.lines %}{{ line }}{% if !loop.last %} <br>{% endif %}{% endfor %}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Discover and updates -->
+<section class="section section--discover">
+  <h2 class="section__title">There’s always more to discover</h2>
+
+  <div class="discover">
+    <article class="spotlight">
+      <img class="spotlight__img" src="{{ spotlight.image }}" alt="{{ spotlight.image_alt }}">
+      <div class="spotlight__body">
+        <p class="eyebrow eyebrow--olive">{{ spotlight.eyebrow }}</p>
+        <h3 class="spotlight__title">{{ spotlight.title }}</h3>
+        <div class="spotlight__row">
+          <p class="spotlight__text">{% for line in spotlight.lines %}{{ line }}{% if !loop.last %} <br>{% endif %}{% endfor %}</p>
+          <a class="spotlight__link" href="{{ spotlight.href }}">{{ spotlight.link_label }}&nbsp;&nbsp;↗</a>
+        </div>
+      </div>
+    </article>
+
+    <aside class="reference">
+      <h3 class="reference__title">Keep these close</h3>
+      <ul class="reference__list">
+        {% for q in quick_links %}
+        <li>
+          <a class="reference__item" href="{{ q.href }}">
+            <span>
+              <span class="reference__name">{{ q.title }}</span>
+              <span class="reference__desc">{{ q.summary }}</span>
+            </span>
+            <span class="reference__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endblock %}
