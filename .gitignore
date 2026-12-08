@@ -1,8 +1,0 @@
-# Rust build output
-/backend/target/
-
-# Editors / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
