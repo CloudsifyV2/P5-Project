@@ -1,13 +1,11 @@
 // Page content for the home page.
 //
-// This is hard-coded for now. When a database is added, these become rows
-// loaded per request, and the templates stay the same.
+// This is hard-coded for now. TODO: Change this and get it from the Mongo.
 
 /** Shorthand for a plain (non-strong) sidebar link. */
 const link = (label, href) => ({ label, href, strong: false });
 
-// Sidebar navigation. `label` is a small uppercase heading (null for the
-// first group); `divider` draws a line above the section.
+// Sidebar navigation.
 const NAV = [
   {
     label: null,
@@ -99,23 +97,7 @@ const QUICK_LINKS = [
   { title: 'Version history', summary: 'See how the world has changed.', href: '#' },
 ];
 
-// What the search box looks through until there is a real article database.
-const SEARCH_INDEX = [
-  { title: 'Blocks', kind: 'Category', summary: 'Build your world', href: '#' },
-  { title: 'Items', kind: 'Category', summary: 'Tools for the journey', href: '#' },
-  { title: 'Mobs', kind: 'Category', summary: 'Meet the inhabitants', href: '#' },
-  { title: 'Biomes', kind: 'Category', summary: 'A world of variety', href: '#' },
-  { title: 'Crafting', kind: 'Category', summary: 'Make something new', href: '#' },
-  { title: 'Mechanics', kind: 'Category', summary: 'Learn how it works', href: '#' },
-  { title: 'Redstone', kind: 'Category', summary: 'Circuits, contraptions and automation', href: '#' },
-  { title: 'Enchanting', kind: 'Guide', summary: 'Give your gear an extra edge.', href: '#' },
-  { title: 'Survive your first night', kind: 'Guide', summary: 'Gather resources, build a shelter, and make it through to sunrise.', href: '#' },
-  { title: 'Dig a little deeper', kind: 'Guide', summary: 'Find precious ores and navigate the world beneath your feet.', href: '#' },
-  { title: 'Into the Nether', kind: 'Guide', summary: 'Prepare for a fiery dimension of rare resources and new challenges.', href: '#' },
-  { title: 'Cherry grove', kind: 'Biome', summary: 'Pink canopies, peaceful hills and a new palette for your builds.', href: '#' },
-  { title: 'Crafting recipes', kind: 'Reference', summary: 'Find the recipe for your next idea.', href: '#' },
-  { title: 'Brewing & potions', kind: 'Reference', summary: 'A little magic goes a long way.', href: '#' },
-  { title: 'Version history', kind: 'Reference', summary: 'See how the world has changed.', href: '#' },
-];
+// Populated by database query in `backend/src/routes/search.js`.
+const SEARCH_INDEX = [];
 
 module.exports = { NAV, CATEGORIES, GUIDES, SPOTLIGHT, QUICK_LINKS, SEARCH_INDEX };

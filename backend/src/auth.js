@@ -8,7 +8,7 @@
 const crypto = require('crypto');
 const argon2 = require('@node-rs/argon2');
 
-const { isDuplicateKey } = require('./db');
+const { isDuplicateKey } = require('./database/db.js');
 
 const SESSION_COOKIE = 'wiki_session';
 // "Remember me" (and new accounts): stay logged in for 30 days.

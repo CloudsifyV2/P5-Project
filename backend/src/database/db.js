@@ -1,15 +1,3 @@
-// MongoDB connection, collections and indexes.
-//
-// Two collections:
-//   users    — a wiki account. `_id` is an ObjectId. `username` is kept as
-//              typed for display, `username_lower` as a lower-cased copy so
-//              "Steve" and "steve" can't both exist. `email` is lower-cased.
-//              `password_hash` is an Argon2id PHC string; the password itself
-//              is never stored.
-//   sessions — a logged-in session. `_id` is a SHA-256 hash of the cookie
-//              token, so a leaked database can't be used to log in as anyone.
-//              MongoDB deletes the document once `expires_at` passes (TTL
-//              index below).
 
 const { MongoClient } = require('mongodb');
 
@@ -30,14 +18,17 @@ async function connect(uri, dbName) {
 
   const users = database.collection('users');
   const sessions = database.collection('sessions');
+  const articles = database.collection('articles');
 
   await users.createIndex({ username_lower: 1 }, { unique: true });
   await users.createIndex({ email: 1 }, { unique: true });
-  // TTL index: MongoDB removes sessions once `expires_at` is in the past.
+
   await sessions.createIndex({ expires_at: 1 }, { expireAfterSeconds: 0 });
   await sessions.createIndex({ user_id: 1 });
+  await articles.createIndex({ title: 1 });
 
-  return { client, users, sessions };
+
+  return { client, users, sessions, articles };
 }
 
 /** True if a write failed because a unique index already has that value. */

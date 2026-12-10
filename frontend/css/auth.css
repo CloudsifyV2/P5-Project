@@ -134,14 +134,6 @@ body { background: var(--page-bg); }
   animation-delay: calc(var(--i, 0) * 70ms + 80ms);
 }
 
-.auth-legal {
-  margin-top: 40px;
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-  animation: fade-in .8s var(--ease-out) .6s both;
-}
-
 /* ---------- Tabs ---------- */
 .auth-tabs {
   position: relative;

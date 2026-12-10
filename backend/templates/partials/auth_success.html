@@ -1,11 +1,4 @@
-{#- Replaces the whole card after logging in or signing up; auth.js then redirects. -#}
 <div class="auth-success" data-redirect="{{ next }}" role="status">
-  <svg class="auth-success__check" viewBox="0 0 52 52" aria-hidden="true">
-    <circle class="auth-success__ring" cx="26" cy="26" r="24"/>
-    <path class="auth-success__tick" d="M15 27l7.5 7.5L38 19"/>
-  </svg>
   <h1 class="auth-success__title">{{ heading }}</h1>
-  <p class="auth-success__text">{{ message }}</p>
   <div class="auth-success__progress" aria-hidden="true"><span></span></div>
-  <a class="auth-success__link" href="{{ next }}">Continue now</a>
 </div>

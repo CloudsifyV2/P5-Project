@@ -8,7 +8,7 @@ const express = require('express');
 const nunjucks = require('nunjucks');
 const cookieParser = require('cookie-parser');
 
-const db = require('./db');
+const db = require('./database/db');
 const routes = require('./routes');
 const auth = require('./auth');
 
@@ -60,6 +60,8 @@ async function main() {
   app.post('/signup', auth.signup);
   app.get('/signup/username', auth.usernameHint);
   app.post('/logout', auth.logout);
+  app.get('/article/', routes.article);
+
 
   // Static files (CSS, JS, images) live in ../frontend, next to this crate.
   const staticDir = path.join(__dirname, '..', '..', 'frontend');
@@ -76,7 +78,7 @@ async function main() {
   const port = parseInt(process.env.PORT, 10) || 3000;
   const host = '127.0.0.1';
   app.listen(port, host, () => {
-    console.log(`Minecraft Wiki running at http://${host}:${port} (database: ${dbName})`);
+    console.log(`Server running at http://${host}:${port} (database: ${dbName})`);
   });
 }
 

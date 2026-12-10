@@ -18,19 +18,30 @@ function home(req, res) {
   });
 }
 
-// ---------- Live search (htmx) ----------
+function article(req, res) {
+  res.render('article.html', {
+    user: req.user,
+    active: 'Blocks',
+    nav: content.NAV,
+  });
+}
 
-// Returns an HTML fragment that htmx swaps in under the search box.
-function search(req, res) {
+
+async function search(req, res) {
   const query = (req.query.q || '').trim();
   if (!query) return res.send('');
 
-  const needle = query.toLowerCase();
-  const results = content.SEARCH_INDEX
-    .filter((e) => e.title.toLowerCase().includes(needle) || e.summary.toLowerCase().includes(needle))
-    .slice(0, 6);
+  const rx = new RegExp(escapeRegex(query), 'i');
+  const results = await req.state.db.articles
+    .find({ $or: [{ title: rx }, { summary: rx }] })
+    .limit(6)
+    .toArray();
 
   res.render('partials/search_results.html', { query, results });
 }
 
-module.exports = { home, search };
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+module.exports = { home, search, article };
