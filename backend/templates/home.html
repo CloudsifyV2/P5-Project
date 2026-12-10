@@ -57,7 +57,7 @@
       <div class="guide__body">
         <p class="eyebrow">{{ g.eyebrow }}</p>
         <h3 class="guide__title">{{ g.title }} <span class="guide__arrow" aria-hidden="true">↗</span></h3>
-        <p class="guide__text">{% for line in g.lines %}{{ line }}{% if !loop.last %} <br>{% endif %}{% endfor %}</p>
+        <p class="guide__text">{% for line in g.lines %}{{ line }}{% if not loop.last %} <br>{% endif %}{% endfor %}</p>
       </div>
     </a>
     {% endfor %}
@@ -75,7 +75,7 @@
         <p class="eyebrow eyebrow--olive">{{ spotlight.eyebrow }}</p>
         <h3 class="spotlight__title">{{ spotlight.title }}</h3>
         <div class="spotlight__row">
-          <p class="spotlight__text">{% for line in spotlight.lines %}{{ line }}{% if !loop.last %} <br>{% endif %}{% endfor %}</p>
+          <p class="spotlight__text">{% for line in spotlight.lines %}{{ line }}{% if not loop.last %} <br>{% endif %}{% endfor %}</p>
           <a class="spotlight__link" href="{{ spotlight.href }}">{{ spotlight.link_label }}&nbsp;&nbsp;↗</a>
         </div>
       </div>

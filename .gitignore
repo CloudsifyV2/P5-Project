@@ -1,5 +1,6 @@
-# Rust build output
-/backend/target/
+# Node dependencies
+/backend/node_modules/
+npm-debug.log*
 
 # Editors / OS
 .vscode/

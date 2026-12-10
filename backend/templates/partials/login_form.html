@@ -1,13 +1,13 @@
 {#- Swapped in place by htmx when the details are wrong. -#}
-<form class="auth-form{% if form.error.is_some() %} is-invalid{% endif %}" method="post" action="/login"
+<form class="auth-form{% if form.error %} is-invalid{% endif %}" method="post" action="/login"
       hx-post="/login" hx-target="this" hx-swap="outerHTML"
       hx-disabled-elt="find button[type='submit']" hx-disinherit="*" novalidate style="--i:2">
   <input type="hidden" name="next" value="{{ next }}">
 
-  {% if let Some(error) = form.error %}
+  {% if form.error %}
   <div class="form-alert" role="alert">
     <svg class="form-alert__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 5.5v5.5M10 13.6v.4"/></svg>
-    <span>{{ error }}</span>
+    <span>{{ form.error }}</span>
   </div>
   {% endif %}
 

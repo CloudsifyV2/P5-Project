@@ -9,7 +9,7 @@
   <nav class="side-nav" aria-label="Wiki navigation">
     {% for section in nav %}
       {% if section.divider %}<hr class="sidebar__divider sidebar__divider--section">{% endif %}
-      {% if let Some(label) = section.label %}<p class="side-nav__label">{{ label }}</p>{% endif %}
+      {% if section.label %}<p class="side-nav__label">{{ section.label }}</p>{% endif %}
       <ul class="side-nav__list{% if loop.first %} side-nav__list--top{% endif %}">
         {% for link in section.links %}
           {% if link.label == active %}
