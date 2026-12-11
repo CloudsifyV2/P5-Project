@@ -14,13 +14,15 @@
 //     body: [ "paragraph", ... ],    // main column body
 //     infobox: [ { heading, rows: [ { label, value }, ... ] }, ... ],
 //   }
+// `kind` is "item" or "category": search links items to /article/<slug> and
+// categories to /category/<slug>, and shows the kind capitalised as a tag.
 // `active` is the sidebar link to highlight. `accent` tints the infobox.
 
 const ARTICLES = [
   {
     slug: 'stone',
     title: 'Stone',
-    kind: 'Block',
+    kind: 'item',
     active: 'Blocks',
     accent: '#7a9454',
     summary:
@@ -53,7 +55,7 @@ const ARTICLES = [
   {
     slug: 'grass-block',
     title: 'Grass Block',
-    kind: 'Block',
+    kind: 'item',
     active: 'Blocks',
     accent: '#6e946a',
     summary:
@@ -86,7 +88,7 @@ const ARTICLES = [
   {
     slug: 'oak-log',
     title: 'Oak Log',
-    kind: 'Block',
+    kind: 'item',
     active: 'Blocks',
     accent: '#ac8c4f',
     summary:
@@ -119,7 +121,7 @@ const ARTICLES = [
   {
     slug: 'diamond',
     title: 'Diamond',
-    kind: 'Item',
+    kind: 'item',
     active: 'Items',
     accent: '#718a75',
     summary:
@@ -145,7 +147,7 @@ const ARTICLES = [
   {
     slug: 'creeper',
     title: 'Creeper',
-    kind: 'Mob',
+    kind: 'item',
     active: 'Mobs',
     accent: '#6e946a',
     summary:
@@ -171,7 +173,7 @@ const ARTICLES = [
   {
     slug: 'the-nether',
     title: 'The Nether',
-    kind: 'Dimension',
+    kind: 'item',
     active: '',
     accent: '#ad5a3c',
     image_alt: 'A Nether portal beside a lava lake',
@@ -193,7 +195,7 @@ const ARTICLES = [
   {
     slug: 'cherry-grove',
     title: 'Cherry Grove',
-    kind: 'Biome',
+    kind: 'item',
     active: 'Biomes',
     accent: '#c58fb0',
     summary:
@@ -214,7 +216,7 @@ const ARTICLES = [
   {
     slug: 'redstone',
     title: 'Redstone',
-    kind: 'Mechanic',
+    kind: 'item',
     active: 'Redstone',
     accent: '#b5462f',
     summary:
@@ -240,7 +242,7 @@ const ARTICLES = [
   {
     slug: 'crafting',
     title: 'Crafting',
-    kind: 'Guide',
+    kind: 'category',
     active: 'Crafting',
     accent: '#ad7b50',
     summary:
@@ -255,7 +257,7 @@ const ARTICLES = [
   {
     slug: 'enchanting',
     title: 'Enchanting',
-    kind: 'Guide',
+    kind: 'category',
     active: 'Enchanting',
     accent: '#797d94',
     summary:

@@ -60,9 +60,10 @@ async function search(req, res) {
 
   const results = docs.map((d) => ({
     title: d.title,
-    kind: d.kind,
+    // `kind` is stored lower-case; capitalise it for the tag in the results.
+    kind: capitalize(d.kind),
     summary: d.summary,
-    href: `/article/${d.slug}`,
+    href: hrefFor(d),
   }));
 
   res.render('partials/search_results.html', { query, results });
@@ -70,6 +71,17 @@ async function search(req, res) {
 
 function escapeRegex(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Categories live at /category/<slug>; everything else (items) at /article/<slug>.
+function hrefFor(doc) {
+  const base = (doc.kind || '').toLowerCase() === 'category' ? '/category' : '/article';
+  return `${base}/${doc.slug}`;
+}
+
+// Capitalise the first letter, leaving the rest as stored ("item" -> "Item").
+function capitalize(s) {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
 module.exports = { home, search, article };
