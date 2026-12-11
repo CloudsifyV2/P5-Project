@@ -21,7 +21,7 @@ const NAV = [
     divider: false,
     links: [
       { label: 'Getting started', href: '#', strong: true },
-      link('Blocks', '#'),
+      link('Blocks', '/category/blocks'),
       link('Items', '#'),
       link('Mobs', '#'),
       link('Biomes', '#'),
@@ -42,7 +42,7 @@ const NAV = [
 ];
 
 const CATEGORIES = [
-  { name: 'Blocks', summary: 'Build your world', accent: '#7a9454', href: '#' },
+  { name: 'Blocks', summary: 'Build your world', accent: '#7a9454', href: '/category/blocks' },
   { name: 'Items', summary: 'Tools for the journey', accent: '#ac8c4f', href: '#' },
   { name: 'Mobs', summary: 'Meet the inhabitants', accent: '#718a75', href: '#' },
   { name: 'Biomes', summary: 'A world of variety', accent: '#6e946a', href: '#' },

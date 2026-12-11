@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.title }} · Minecraft Wiki{% endblock %}
+
+{% block head %}<link rel="stylesheet" href="/css/category.css">{% endblock %}
+
+{% block content %}
+<div class="cat-page">
+  <div class="cat-page__main">
+    <header class="cat-head">
+      <a class="cat-back" href="/">‹ Categories</a>
+      <h1 class="cat-title">{{ category.title }}</h1>
+      <p class="cat-desc">{{ category.summary }}</p>
+    </header>
+
+    <nav class="cat-tabs" aria-label="Filter by type">
+      {% for tab in category.tabs %}
+      <a class="cat-tab{% if tab.key == active_filter %} is-active{% endif %}"
+         href="/category/{{ category.slug }}?filter={{ tab.key }}"
+         {% if tab.key == active_filter %}aria-current="true"{% endif %}>{{ tab.label }} ({{ tab.count }})</a>
+      {% endfor %}
+    </nav>
+
+    <section class="cat-section">
+      <div class="cat-section__head">
+        <h2 class="cat-section__title">Featured {{ category.title }}</h2>
+        <a class="cat-more" href="/category/{{ category.slug }}?filter=all">View all&nbsp;&nbsp;→</a>
+      </div>
+
+      {% if featured.length == 0 %}
+      <p class="cat-empty">No {{ category.title | lower }} in this filter yet.</p>
+      {% else %}
+      <ul class="cat-grid">
+        {% for item in featured %}
+        <li>
+          <a class="cat-card" href="/article/{{ item.slug }}">
+            {% if item.image %}
+            <img class="cat-card__img" src="{{ item.image }}" alt="{{ item.name }}">
+            {% else %}
+            <span class="cat-card__img cat-card__img--placeholder" aria-hidden="true"></span>
+            {% endif %}
+            <span class="cat-card__name">{{ item.name }}</span>
+            <span class="cat-rarity">{{ item.rarity }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    <section class="cat-section">
+      <h2 class="cat-section__title">Browse by Subcategory</h2>
+      <ul class="cat-subs">
+        {% for sub in category.subcategories %}
+        <li>
+          <a class="cat-sub" href="{{ sub.href }}">
+            <span class="cat-sub__icon" aria-hidden="true"></span>
+            <span class="cat-sub__name">{{ sub.name }}</span>
+            <span class="cat-sub__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <aside class="cat-about" aria-labelledby="cat-about-title">
+    <h2 class="cat-about__title" id="cat-about-title">About {{ category.title }}</h2>
+    <p class="cat-about__label">Total Items</p>
+    <p class="cat-about__total">{{ category.total }}</p>
+
+    <hr class="cat-about__divider">
+    <h3 class="cat-about__heading">Related Categories</h3>
+    <ul class="cat-about__list">
+      {% for link in category.related %}
+      <li><a href="{{ link.href }}">{{ link.label }} ›</a></li>
+      {% endfor %}
+    </ul>
+
+    <hr class="cat-about__divider">
+    <h3 class="cat-about__heading">See also</h3>
+    <ul class="cat-about__list">
+      {% for link in category.see_also %}
+      <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}
