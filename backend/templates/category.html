@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.name }} — Minecraft Wiki{% endblock %}
+
+{% block content %}
+<div class="category">
+  <div class="category__main">
+    <header class="category__header">
+      <a class="category__back" href="/">‹ Categories</a>
+      <h1 class="category__title">{{ page.name }}</h1>
+      <p class="category__desc">{{ page.description }}</p>
+    </header>
+
+    <nav class="filter-tabs" aria-label="Filter by type">
+      {% for tab in page.tabs %}
+      <a class="filter-tab{% if tab.key == active_filter %} is-active{% endif %}"
+         href="/categories/{{ page.slug }}?filter={{ tab.key }}"
+         {% if tab.key == active_filter %}aria-current="true"{% endif %}>{{ tab.label }} ({{ tab.count }})</a>
+      {% endfor %}
+    </nav>
+
+    <section class="category__section">
+      <div class="section__head">
+        <h2 class="category__section-title">Featured {{ page.name }}</h2>
+        <a class="section__more" href="/categories/{{ page.slug }}?filter=all">View all&nbsp;&nbsp;→</a>
+      </div>
+
+      {% if featured.is_empty() %}
+      <p class="category__empty">No blocks in this filter yet.</p>
+      {% else %}
+      <ul class="block-grid">
+        {% for block in featured %}
+        <li class="block-card">
+          {% if block.image.is_empty() %}
+          <span class="block-card__img block-card__img--placeholder" aria-hidden="true"></span>
+          {% else %}
+          <img class="block-card__img" src="{{ block.image }}" alt="{{ block.name }}">
+          {% endif %}
+          <p class="block-card__name">{{ block.name }}</p>
+          <span class="rarity">{{ block.rarity }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    <section class="category__section">
+      <h2 class="category__section-title">Browse by Subcategory</h2>
+      <ul class="subcat-grid">
+        {% for sub in page.subcategories %}
+        <li>
+          <a class="subcat" href="{{ sub.href }}">
+            <span class="subcat__icon" aria-hidden="true"></span>
+            <span class="subcat__name">{{ sub.name }}</span>
+            <span class="subcat__arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <aside class="about" aria-labelledby="about-title">
+    <h2 class="about__title" id="about-title">About {{ page.name }}</h2>
+    <p class="about__label">Total Items</p>
+    <p class="about__total">{{ page.total }}</p>
+
+    <hr class="about__divider">
+    <h3 class="about__heading">Related Categories</h3>
+    <ul class="about__list">
+      {% for link in page.related %}
+      <li><a href="{{ link.href }}">{{ link.label }} ›</a></li>
+      {% endfor %}
+    </ul>
+
+    <hr class="about__divider">
+    <h3 class="about__heading">See also</h3>
+    <ul class="about__list">
+      {% for link in page.see_also %}
+      <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}

@@ -77,7 +77,7 @@ pub static NAV: &[NavSection] = &[
         divider: false,
         links: &[
             NavLink { label: "Getting started", href: "#", strong: true },
-            link("Blocks", "#"),
+            link("Blocks", "/categories/blocks"),
             link("Items", "#"),
             link("Mobs", "#"),
             link("Biomes", "#"),
@@ -98,7 +98,7 @@ pub static NAV: &[NavSection] = &[
 ];
 
 pub static CATEGORIES: &[Category] = &[
-    Category { name: "Blocks", summary: "Build your world", accent: "#7a9454", href: "#" },
+    Category { name: "Blocks", summary: "Build your world", accent: "#7a9454", href: "/categories/blocks" },
     Category { name: "Items", summary: "Tools for the journey", accent: "#ac8c4f", href: "#" },
     Category { name: "Mobs", summary: "Meet the inhabitants", accent: "#718a75", href: "#" },
     Category { name: "Biomes", summary: "A world of variety", accent: "#6e946a", href: "#" },
@@ -155,11 +155,17 @@ pub static QUICK_LINKS: &[QuickLink] = &[
 
 /// What the search box looks through until there is a real article database.
 pub static SEARCH_INDEX: &[SearchEntry] = &[
-    SearchEntry { title: "Blocks", kind: "Category", summary: "Build your world", href: "#" },
+    SearchEntry { title: "Blocks", kind: "Category", summary: "Build your world", href: "/categories/blocks" },
     SearchEntry { title: "Items", kind: "Category", summary: "Tools for the journey", href: "#" },
     SearchEntry { title: "Mobs", kind: "Category", summary: "Meet the inhabitants", href: "#" },
     SearchEntry { title: "Biomes", kind: "Category", summary: "A world of variety", href: "#" },
     SearchEntry { title: "Crafting", kind: "Category", summary: "Make something new", href: "#" },
+    SearchEntry { title: "Stone", kind: "Block", summary: "Natural block. Common.", href: "/categories/blocks?filter=natural" },
+    SearchEntry { title: "Dirt", kind: "Block", summary: "Natural block. Common.", href: "/categories/blocks?filter=natural" },
+    SearchEntry { title: "Sand", kind: "Block", summary: "Natural block. Common.", href: "/categories/blocks?filter=natural" },
+    SearchEntry { title: "Oak Planks", kind: "Block", summary: "Building block. Common.", href: "/categories/blocks?filter=building" },
+    SearchEntry { title: "Cobblestone", kind: "Block", summary: "Building block. Common.", href: "/categories/blocks?filter=building" },
+    SearchEntry { title: "Glass", kind: "Block", summary: "Decoration block. Common.", href: "/categories/blocks?filter=decoration" },
     SearchEntry { title: "Mechanics", kind: "Category", summary: "Learn how it works", href: "#" },
     SearchEntry { title: "Redstone", kind: "Category", summary: "Circuits, contraptions and automation", href: "#" },
     SearchEntry { title: "Enchanting", kind: "Guide", summary: "Give your gear an extra edge.", href: "#" },
@@ -171,3 +177,133 @@ pub static SEARCH_INDEX: &[SearchEntry] = &[
     SearchEntry { title: "Brewing & potions", kind: "Reference", summary: "A little magic goes a long way.", href: "#" },
     SearchEntry { title: "Version history", kind: "Reference", summary: "See how the world has changed.", href: "#" },
 ];
+
+// ---------- Category pages ----------
+
+/// One filter button above the featured list, e.g. "Natural (87)".
+pub struct FilterTab {
+    /// Value used in `?filter=`. `"all"` shows everything.
+    pub key: &'static str,
+    pub label: &'static str,
+    pub count: u32,
+}
+
+/// A block shown in the Featured row.
+pub struct BlockItem {
+    pub name: &'static str,
+    /// Matches a `FilterTab::key` other than `"all"`.
+    pub group: &'static str,
+    pub rarity: &'static str,
+    /// Empty until the texture is added; the template shows a placeholder.
+    pub image: &'static str,
+}
+
+/// A tile in "Browse by Subcategory".
+pub struct Subcategory {
+    pub name: &'static str,
+    pub href: &'static str,
+}
+
+pub struct RelatedLink {
+    pub label: &'static str,
+    pub href: &'static str,
+}
+
+pub struct CategoryPage {
+    /// Used in the URL: `/categories/{slug}`.
+    pub slug: &'static str,
+    pub name: &'static str,
+    pub description: &'static str,
+    pub total: u32,
+    pub tabs: &'static [FilterTab],
+    pub featured: &'static [BlockItem],
+    pub subcategories: &'static [Subcategory],
+    pub related: &'static [RelatedLink],
+    pub see_also: &'static [RelatedLink],
+}
+
+/// Looks up a category page by its URL slug.
+pub fn category_page(slug: &str) -> Option<&'static CategoryPage> {
+    CATEGORY_PAGES.iter().find(|page| page.slug == slug)
+}
+
+pub static CATEGORY_PAGES: &[CategoryPage] = &[CategoryPage {
+    slug: "blocks",
+    name: "Blocks",
+    description: "Blocks are the building materials of Minecraft. They can be placed, broken, and used for a variety of purposes, from construction to decoration.",
+    total: 452,
+    tabs: &[
+        FilterTab { key: "all", label: "All Blocks", count: 452 },
+        FilterTab { key: "natural", label: "Natural", count: 87 },
+        FilterTab { key: "building", label: "Building", count: 120 },
+        FilterTab { key: "functional", label: "Functional", count: 98 },
+        FilterTab { key: "decoration", label: "Decoration", count: 147 },
+    ],
+    featured: &[
+        BlockItem { name: "Stone", group: "natural", rarity: "Common", image: "" },
+        BlockItem { name: "Oak Planks", group: "building", rarity: "Common", image: "" },
+        BlockItem { name: "Cobblestone", group: "building", rarity: "Common", image: "" },
+        BlockItem { name: "Dirt", group: "natural", rarity: "Common", image: "" },
+        BlockItem { name: "Sand", group: "natural", rarity: "Common", image: "" },
+        BlockItem { name: "Glass", group: "decoration", rarity: "Common", image: "" },
+    ],
+    subcategories: &[
+        Subcategory { name: "Natural Blocks", href: "/categories/blocks?filter=natural" },
+        Subcategory { name: "Building Blocks", href: "/categories/blocks?filter=building" },
+        Subcategory { name: "Ore Blocks", href: "#" },
+        Subcategory { name: "Wooden Blocks", href: "#" },
+        Subcategory { name: "Wool Blocks", href: "#" },
+        Subcategory { name: "Decorative Blocks", href: "/categories/blocks?filter=decoration" },
+    ],
+    related: &[
+        RelatedLink { label: "Items", href: "#" },
+        RelatedLink { label: "Tools", href: "#" },
+        RelatedLink { label: "Weapons", href: "#" },
+    ],
+    see_also: &[
+        RelatedLink { label: "Grass Block", href: "#" },
+        RelatedLink { label: "Stone", href: "#" },
+        RelatedLink { label: "Dirt", href: "#" },
+    ],
+}];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn blocks_page_is_found_by_slug() {
+        let page = category_page("blocks").expect("blocks page exists");
+        assert_eq!(page.name, "Blocks");
+        assert!(category_page("nope").is_none());
+    }
+
+    #[test]
+    fn filter_counts_add_up_to_total() {
+        let page = category_page("blocks").unwrap();
+        let sum: u32 = page.tabs.iter().filter(|t| t.key != "all").map(|t| t.count).sum();
+        assert_eq!(sum, page.total);
+        let all = page.tabs.iter().find(|t| t.key == "all").unwrap();
+        assert_eq!(all.count, page.total);
+    }
+
+    #[test]
+    fn search_finds_featured_blocks() {
+        let hits: Vec<_> = SEARCH_INDEX.iter().filter(|e| e.title == "Stone").collect();
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].href, "/categories/blocks?filter=natural");
+    }
+
+    #[test]
+    fn featured_groups_match_a_tab() {
+        let page = category_page("blocks").unwrap();
+        for block in page.featured {
+            assert!(
+                page.tabs.iter().any(|t| t.key == block.group),
+                "{} has unknown group {}",
+                block.name,
+                block.group
+            );
+        }
+    }
+}
