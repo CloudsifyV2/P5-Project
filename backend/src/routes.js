@@ -1,6 +1,7 @@
 // Home page and live search.
 
 const content = require('./content');
+const { selectFilter, featuredFor } = require('./categories');
 
 // ---------- Home page ----------
 
@@ -47,11 +48,30 @@ async function article(req, res) {
     });
   }
 
+  // Browse-style categories (e.g. Blocks) have their own layout.
+  if (doc.layout === 'browse') {
+    return renderBrowse(req, res, doc);
+  }
+
   res.render('article.html', {
     user: req.user,
     active: doc.active || '',
     nav: content.NAV,
     article: doc,
+  });
+}
+
+// Browse layout: filter tabs, featured items and the About panel.
+// `?filter=` picks a tab; unknown values fall back to "all".
+function renderBrowse(req, res, category) {
+  const activeFilter = selectFilter(category, req.query.filter);
+  res.render('category.html', {
+    user: req.user,
+    active: category.active || '',
+    nav: content.NAV,
+    category,
+    active_filter: activeFilter,
+    featured: featuredFor(category, activeFilter),
   });
 }
 

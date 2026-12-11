@@ -17,6 +17,13 @@
 // `kind` is "item" or "category": search links items to /article/<slug> and
 // categories to /category/<slug>, and shows the kind capitalised as a tag.
 // `active` is the sidebar link to highlight. `accent` tints the infobox.
+//
+// A category with `layout: 'browse'` renders the browse page instead (filter
+// tabs, featured blocks, subcategories and the About panel). Its extra fields:
+//   total, tabs: [ { key, label, count } ],
+//   featured: [ { name, slug, group, rarity, image? } ],   // slug -> /article/<slug>
+//   subcategories: [ { name, href } ],
+//   related: [ { label, href } ], see_also: [ { label, href } ],
 
 const ARTICLES = [
   {
@@ -267,6 +274,212 @@ const ARTICLES = [
       'Can’t get the enchantment you want? Combine items and enchanted books on an anvil for finer control.',
     ],
     infobox: [],
+  },
+  {
+    slug: 'oak-planks',
+    title: 'Oak Planks',
+    kind: 'item',
+    active: 'Blocks',
+    accent: '#ac8c4f',
+    summary:
+      'Oak planks are the wooden building block you get from crafting oak logs, and the starting material for most early tools and furniture.',
+    body: [
+      'Each oak log crafts into four oak planks, so a handful of logs is enough to start a shelter and a crafting table.',
+    ],
+    infobox: [
+      { heading: 'General', rows: [
+        { label: 'Type', value: 'Block' },
+        { label: 'Rarity', value: 'Common' },
+        { label: 'Renewable', value: 'Yes' },
+        { label: 'Stack Size', value: '64' },
+      ] },
+      { heading: 'Block Properties', rows: [
+        { label: 'Hardness', value: '2' },
+        { label: 'Blast Resistance', value: '3' },
+        { label: 'Tool', value: 'Axe' },
+        { label: 'Flammable', value: 'Yes' },
+        { label: 'Transparent', value: 'No' },
+      ] },
+      { heading: 'Usage', rows: [
+        { label: 'Fuel', value: 'Yes' },
+        { label: 'Fuel Duration', value: '15s' },
+        { label: 'Crafting Ingredient', value: 'Yes' },
+      ] },
+    ],
+  },
+  {
+    slug: 'cobblestone',
+    title: 'Cobblestone',
+    kind: 'item',
+    active: 'Blocks',
+    accent: '#797d94',
+    summary:
+      'Cobblestone is the rough grey block dropped by stone, and one of the most common building materials in the early game.',
+    body: [
+      'Smelting cobblestone in a furnace turns it into smooth stone, which is why the two blocks are linked in recipes.',
+    ],
+    infobox: [
+      { heading: 'General', rows: [
+        { label: 'Type', value: 'Block' },
+        { label: 'Rarity', value: 'Common' },
+        { label: 'Renewable', value: 'Yes' },
+        { label: 'Stack Size', value: '64' },
+      ] },
+      { heading: 'Block Properties', rows: [
+        { label: 'Hardness', value: '2' },
+        { label: 'Blast Resistance', value: '6' },
+        { label: 'Tool', value: 'Pickaxe' },
+        { label: 'Flammable', value: 'No' },
+        { label: 'Transparent', value: 'No' },
+      ] },
+      { heading: 'Usage', rows: [
+        { label: 'Fuel', value: 'No' },
+        { label: 'Fuel Duration', value: 'N/A' },
+        { label: 'Crafting Ingredient', value: 'Yes' },
+      ] },
+    ],
+  },
+  {
+    slug: 'dirt',
+    title: 'Dirt',
+    kind: 'item',
+    active: 'Blocks',
+    accent: '#8a6a45',
+    summary:
+      'Dirt is the brown soil found under grass and across much of the Overworld, and it is easy to dig up with a shovel.',
+    body: [
+      'Hoeing dirt turns it into farmland, ready for crops. Breaking a grass block without Silk Touch also drops dirt.',
+    ],
+    infobox: [
+      { heading: 'General', rows: [
+        { label: 'Type', value: 'Block' },
+        { label: 'Rarity', value: 'Common' },
+        { label: 'Renewable', value: 'Yes' },
+        { label: 'Stack Size', value: '64' },
+      ] },
+      { heading: 'Block Properties', rows: [
+        { label: 'Hardness', value: '0.5' },
+        { label: 'Blast Resistance', value: '0.5' },
+        { label: 'Tool', value: 'Shovel' },
+        { label: 'Flammable', value: 'No' },
+        { label: 'Transparent', value: 'No' },
+      ] },
+      { heading: 'Usage', rows: [
+        { label: 'Fuel', value: 'No' },
+        { label: 'Fuel Duration', value: 'N/A' },
+        { label: 'Crafting Ingredient', value: 'No' },
+      ] },
+    ],
+  },
+  {
+    slug: 'sand',
+    title: 'Sand',
+    kind: 'item',
+    active: 'Blocks',
+    accent: '#c9b27c',
+    summary:
+      'Sand covers beaches and deserts, and it is the raw material for glass.',
+    body: [
+      'Sand is affected by gravity, so it falls if nothing supports it. Smelting sand in a furnace produces glass.',
+    ],
+    infobox: [
+      { heading: 'General', rows: [
+        { label: 'Type', value: 'Block' },
+        { label: 'Rarity', value: 'Common' },
+        { label: 'Renewable', value: 'Yes' },
+        { label: 'Stack Size', value: '64' },
+      ] },
+      { heading: 'Block Properties', rows: [
+        { label: 'Hardness', value: '0.5' },
+        { label: 'Blast Resistance', value: '0.5' },
+        { label: 'Tool', value: 'Shovel' },
+        { label: 'Flammable', value: 'No' },
+        { label: 'Transparent', value: 'No' },
+      ] },
+      { heading: 'Usage', rows: [
+        { label: 'Fuel', value: 'No' },
+        { label: 'Fuel Duration', value: 'N/A' },
+        { label: 'Crafting Ingredient', value: 'No' },
+      ] },
+    ],
+  },
+  {
+    slug: 'glass',
+    title: 'Glass',
+    kind: 'item',
+    active: 'Blocks',
+    accent: '#8fb8c8',
+    summary:
+      'Glass is a transparent block made by smelting sand, and it lets light through while stopping movement.',
+    body: [
+      'Glass is useful for windows and greenhouses, and glass panes are crafted from it.',
+    ],
+    infobox: [
+      { heading: 'General', rows: [
+        { label: 'Type', value: 'Block' },
+        { label: 'Rarity', value: 'Common' },
+        { label: 'Renewable', value: 'Yes' },
+        { label: 'Stack Size', value: '64' },
+      ] },
+      { heading: 'Block Properties', rows: [
+        { label: 'Hardness', value: '0.3' },
+        { label: 'Blast Resistance', value: '0.3' },
+        { label: 'Tool', value: 'None' },
+        { label: 'Flammable', value: 'No' },
+        { label: 'Transparent', value: 'Yes' },
+      ] },
+      { heading: 'Usage', rows: [
+        { label: 'Fuel', value: 'No' },
+        { label: 'Fuel Duration', value: 'N/A' },
+        { label: 'Crafting Ingredient', value: 'Yes' },
+      ] },
+    ],
+  },
+  {
+    slug: 'blocks',
+    title: 'Blocks',
+    kind: 'category',
+    layout: 'browse',
+    active: 'Blocks',
+    accent: '#7a9454',
+    summary:
+      'Blocks are the building materials of Minecraft. They can be placed, broken, and used for a variety of purposes, from construction to decoration.',
+    body: [],
+    infobox: [],
+    total: 452,
+    tabs: [
+      { key: 'all', label: 'All Blocks', count: 452 },
+      { key: 'natural', label: 'Natural', count: 87 },
+      { key: 'building', label: 'Building', count: 120 },
+      { key: 'functional', label: 'Functional', count: 98 },
+      { key: 'decoration', label: 'Decoration', count: 147 },
+    ],
+    featured: [
+      { name: 'Stone', slug: 'stone', group: 'natural', rarity: 'Common', image: '' },
+      { name: 'Oak Planks', slug: 'oak-planks', group: 'building', rarity: 'Common', image: '' },
+      { name: 'Cobblestone', slug: 'cobblestone', group: 'building', rarity: 'Common', image: '' },
+      { name: 'Dirt', slug: 'dirt', group: 'natural', rarity: 'Common', image: '' },
+      { name: 'Sand', slug: 'sand', group: 'natural', rarity: 'Common', image: '' },
+      { name: 'Glass', slug: 'glass', group: 'decoration', rarity: 'Common', image: '' },
+    ],
+    subcategories: [
+      { name: 'Natural Blocks', href: '/category/blocks?filter=natural' },
+      { name: 'Building Blocks', href: '/category/blocks?filter=building' },
+      { name: 'Ore Blocks', href: '#' },
+      { name: 'Wooden Blocks', href: '#' },
+      { name: 'Wool Blocks', href: '#' },
+      { name: 'Decorative Blocks', href: '/category/blocks?filter=decoration' },
+    ],
+    related: [
+      { label: 'Items', href: '#' },
+      { label: 'Tools', href: '#' },
+      { label: 'Weapons', href: '#' },
+    ],
+    see_also: [
+      { label: 'Grass Block', href: '/article/grass-block' },
+      { label: 'Stone', href: '/article/stone' },
+      { label: 'Dirt', href: '/article/dirt' },
+    ],
   },
 ];
 
