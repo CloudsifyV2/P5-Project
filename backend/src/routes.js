@@ -24,7 +24,18 @@ function home(req, res) {
 // still in place) when there is no such article.
 async function article(req, res) {
   const slug = (req.params.slug || '').trim().toLowerCase();
-  const doc = await req.state.db.articles.findOne({ slug });
+  let doc = await req.state.db.articles.findOne({ slug });
+
+  // Fallback for any article stored without a `slug`: match a slugified title.
+  // Only the slug-less documents are scanned, so the indexed lookup above stays
+  // the fast path.
+  if (!doc && slug) {
+    const legacy = await req.state.db.articles
+      .find({ slug: { $exists: false } })
+      .limit(500)
+      .toArray();
+    doc = legacy.find((d) => slugify(d.title) === slug) || null;
+  }
 
   if (!doc) {
     return res.status(404).render('article.html', {
@@ -74,9 +85,21 @@ function escapeRegex(s) {
 }
 
 // Categories live at /category/<slug>; everything else (items) at /article/<slug>.
+// Falls back to a slug derived from the title so a document stored without a
+// `slug` never produces a ".../undefined" link.
 function hrefFor(doc) {
   const base = (doc.kind || '').toLowerCase() === 'category' ? '/category' : '/article';
-  return `${base}/${doc.slug}`;
+  const slug = doc.slug || slugify(doc.title);
+  return slug ? `${base}/${slug}` : '#';
+}
+
+// Turns a title into a URL-safe slug: "Grass Block" -> "grass-block".
+function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 // Capitalise the first letter, leaving the rest as stored ("item" -> "Item").
