@@ -41,6 +41,7 @@ async fn main() {
     let app = Router::new()
         .route("/", get(routes::home))
         .route("/search", get(routes::search))
+        .route("/categories/{slug}", get(routes::category))
         .route("/login", get(auth::login_page).post(auth::login))
         .route("/signup", get(auth::signup_page).post(auth::signup))
         .route("/signup/username", get(auth::username_hint))
