@@ -60,7 +60,7 @@ async function main() {
   app.post('/signup', auth.signup);
   app.get('/signup/username', auth.usernameHint);
   app.post('/logout', auth.logout);
-  app.get('/article/', routes.article);
+  app.get('/article/:slug', routes.article);
 
 
   // Static files (CSS, JS, images) live in ../frontend, next to this crate.

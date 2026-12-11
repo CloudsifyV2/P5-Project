@@ -25,8 +25,9 @@ async function connect(uri, dbName) {
 
   await sessions.createIndex({ expires_at: 1 }, { expireAfterSeconds: 0 });
   await sessions.createIndex({ user_id: 1 });
+  // One page per slug (used by /article/:slug); title helps the search scan.
+  await articles.createIndex({ slug: 1 }, { unique: true });
   await articles.createIndex({ title: 1 });
-
 
   return { client, users, sessions, articles };
 }

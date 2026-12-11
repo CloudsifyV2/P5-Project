@@ -1,7 +1,54 @@
 {% extends "base.html" %}
 
-{% block title %}Minecraft Wiki{% endblock %}
+{% block title %}{% if article %}{{ article.title }} · {% endif %}Minecraft Wiki{% endblock %}
+
+{% block head %}<link rel="stylesheet" href="/css/article.css">{% endblock %}
 
 {% block content %}
+{% if not_found %}
+<article class="article">
+  <div class="article__main">
+    <h1 class="article__title">Page not found</h1>
+    <p class="article__intro">There’s no article at “{{ slug }}” yet. Try searching from the bar above, or head back to the <a href="/">home page</a>.</p>
+  </div>
+</article>
+{% else %}
+<article class="article">
+  <div class="article__main">
+    <h1 class="article__title">{{ article.title }}</h1>
+    {% if article.summary %}<p class="article__intro">{{ article.summary }}</p>{% endif %}
+    {% if article.body and article.body.length %}
+    <div class="article__body">
+      {% for para in article.body %}<p>{{ para }}</p>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
 
+  {% if article.infobox and article.infobox.length %}
+  <aside class="infobox" style="--accent: {{ article.accent or '#829479' }}" aria-label="{{ article.title }} information">
+    <div class="infobox__inner">
+      {% if article.image %}
+      <img class="infobox__image" src="{{ article.image }}" alt="{{ article.image_alt or article.title }}">
+      {% else %}
+      <div class="infobox__image infobox__image--empty" aria-hidden="true"></div>
+      {% endif %}
+
+      {% for table in article.infobox %}
+      <section class="infobox__group">
+        <h2 class="infobox__head">{{ table.heading }}</h2>
+        <div class="infobox__rows">
+          {% for row in table.rows %}
+          <div class="infobox__row">
+            <span class="infobox__label">{{ row.label }}</span>
+            <span class="infobox__value">{{ row.value }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </aside>
+  {% endif %}
+</article>
+{% endif %}
 {% endblock %}

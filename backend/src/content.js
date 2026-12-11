@@ -97,7 +97,7 @@ const QUICK_LINKS = [
   { title: 'Version history', summary: 'See how the world has changed.', href: '#' },
 ];
 
-// Populated by database query in `backend/src/routes/search.js`.
-const SEARCH_INDEX = [];
+// Article content now lives in the `articles` collection in MongoDB (seeded
+// from src/articles.data.js); the search box queries that collection directly.
 
-module.exports = { NAV, CATEGORIES, GUIDES, SPOTLIGHT, QUICK_LINKS, SEARCH_INDEX };
+module.exports = { NAV, CATEGORIES, GUIDES, SPOTLIGHT, QUICK_LINKS };

@@ -18,24 +18,52 @@ function home(req, res) {
   });
 }
 
-function article(req, res) {
+// ---------- Article page ----------
+
+// Loads one wiki page by its slug from the database. 404s (with the chrome
+// still in place) when there is no such article.
+async function article(req, res) {
+  const slug = (req.params.slug || '').trim().toLowerCase();
+  const doc = await req.state.db.articles.findOne({ slug });
+
+  if (!doc) {
+    return res.status(404).render('article.html', {
+      user: req.user,
+      active: '',
+      nav: content.NAV,
+      not_found: true,
+      slug,
+    });
+  }
+
   res.render('article.html', {
     user: req.user,
-    active: 'Blocks',
+    active: doc.active || '',
     nav: content.NAV,
+    article: doc,
   });
 }
 
+// ---------- Live search (htmx) ----------
 
+// Returns an HTML fragment that htmx swaps in under the search box. Each hit
+// links to its article page.
 async function search(req, res) {
   const query = (req.query.q || '').trim();
   if (!query) return res.send('');
 
   const rx = new RegExp(escapeRegex(query), 'i');
-  const results = await req.state.db.articles
+  const docs = await req.state.db.articles
     .find({ $or: [{ title: rx }, { summary: rx }] })
     .limit(6)
     .toArray();
+
+  const results = docs.map((d) => ({
+    title: d.title,
+    kind: d.kind,
+    summary: d.summary,
+    href: `/article/${d.slug}`,
+  }));
 
   res.render('partials/search_results.html', { query, results });
 }
